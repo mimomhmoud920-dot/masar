@@ -196,7 +196,7 @@
         : '<button class="btn btn-primary btn-sm" data-act="assign" data-id="' + o.id + '">تعيين سائق</button>';
     }
     return '<article class="card order" data-act="detail" data-id="' + o.id + '">' +
-      '<div class="order-top"><span class="oid">أوردر #' + o.id + '</span>' + chip(o.status) + '</div>' +
+      '<div class="order-top"><span class="oid">أوردر رقم ' + o.id + '</span>' + chip(o.status) + '</div>' +
       '<div class="cust"><strong>' + esc(o.customer) + '</strong><span class="dot-sep">·</span><span dir="ltr">' + esc(o.phone) + '</span></div>' +
       '<div class="route"><span class="pin"></span><div><div>' + esc(o.from) + '</div><div class="to">← ' + esc(o.to) + '</div></div></div>' +
       (o.details ? '<div class="details">' + esc(o.details) + '</div>' : '') +
@@ -288,7 +288,7 @@
       else if (o.status === 'on_way') btn = '<button class="btn btn-primary btn-block" data-act="advance" data-id="' + o.id + '">تم التسليم واستلام الكاش</button>';
       else if (o.status === 'done') btn = '<div class="done-stamp">اتسلّم ' + timeStr(lastAt(o)) + ' · اتحصّل ' + money(o.price) + '</div>';
       return '<article class="card order" data-act="detail" data-id="' + o.id + '">' +
-        '<div class="order-top"><span class="oid">أوردر #' + o.id + '</span>' + chip(o.status) + '</div>' +
+        '<div class="order-top"><span class="oid">أوردر رقم ' + o.id + '</span>' + chip(o.status) + '</div>' +
         '<div class="cust"><strong>' + esc(o.customer) + '</strong><span class="dot-sep">·</span><span dir="ltr">' + esc(o.phone) + '</span></div>' +
         '<div class="route"><span class="pin"></span><div><div>' + esc(o.from) + '</div><div class="to">← ' + esc(o.to) + '</div></div></div>' +
         (o.details ? '<div class="details">' + esc(o.details) + '</div>' : '') +
@@ -312,8 +312,8 @@
   function viewTrackList() {
     var cards = state.orders.slice().sort(function (a, b) { return b.id - a.id; }).map(function (o) {
       return '<article class="card driver" data-act="track" data-id="' + o.id + '">' +
-        '<div class="avatar">' + (o.status === 'done' ? '✓' : '') + '</div>' +
-        '<div class="driver-main"><div class="driver-name">أوردر #' + o.id + ' · ' + esc(o.customer) + '</div>' +
+        '<div class="avatar">' + esc(o.customer.charAt(0)) + '</div>' +
+        '<div class="driver-main"><div class="driver-name">أوردر رقم ' + o.id + ' · ' + esc(o.customer) + '</div>' +
         '<div class="driver-meta">' + esc(o.from) + ' ← ' + esc(o.to) + '</div></div>' +
         '<div class="driver-side">' + chip(o.status) + '</div></article>';
     }).join('');
@@ -344,7 +344,7 @@
 
     return '<div class="track">' +
       '<div class="card track-card">' +
-      '<div class="track-id">أوردر #' + o.id + '</div>' +
+      '<div class="track-id">أوردر رقم ' + o.id + '</div>' +
       '<div class="track-status">' + (STATUS[o.status] || STATUS['new']).label + '</div>' +
       '<ul class="stepper">' + steps + '</ul>' +
       '</div>' +
@@ -376,7 +376,7 @@
         '<div class="settle-body">' +
         '<div class="trow"><span>أوردرات اتسلّمت</span><b>' + s.doneCount + '</b></div>' +
         '<div class="trow"><span>كاش اتحصّل من العملاء</span><b>' + money(s.cash) + '</b></div>' +
-        '<div class="trow"><span>عمولة الشركة (' + Math.round(COMMISSION * 100) + '%)</span><b>' + money(s.commission) + '</b></div>' +
+        '<div class="trow"><span>عمولة الشركة <span dir="ltr">(' + Math.round(COMMISSION * 100) + '%)</span></span><b>' + money(s.commission) + '</b></div>' +
         '<div class="trow total"><span>مستحقات السواق</span><b>' + money(s.keeps) + '</b></div>' +
         '</div></article>';
     }).join('');
@@ -387,7 +387,7 @@
       '<span class="chip st-done">' + t.done + ' أوردر اتسلّم</span></div>' +
       '<div class="card totals">' +
       '<div class="trow"><span>إجمالي الأوردرات</span><b>' + t.count + '</b></div>' +
-      '<div class="trow"><span>اتسلّم</span><b>' + t.done + '</b></div>' +
+      '<div class="trow"><span>أوردرات اتسلّمت</span><b>' + t.done + '</b></div>' +
       '<div class="trow"><span>لسه مفتوح</span><b>' + t.open + '</b></div>' +
       '<div class="trow"><span>كاش اتحصّل</span><b>' + money(t.cash) + '</b></div>' +
       '<div class="trow"><span>عمولة الشركة</span><b>' + money(t.commission) + '</b></div>' +
@@ -420,7 +420,7 @@
         '<div class="driver-meta">' + esc(d.vehicle) + ' · ' + (s.open ? s.open + ' شغال' : 'متاح') + '</div></div>' +
         '</button>';
     }).join('');
-    openSheet('<h3>تعيين سواق لأوردر #' + o.id + '</h3>' +
+    openSheet('<h3>تعيين سواق لأوردر رقم ' + o.id + '</h3>' +
       '<p class="sheet-sub">' + esc(o.customer) + ' · ' + esc(o.from) + ' ← ' + esc(o.to) + '</p>' +
       picks +
       '<button class="btn btn-ghost btn-block" data-act="close-sheet" style="margin-top:6px">إلغاء</button>');
@@ -433,7 +433,7 @@
     var hist = o.history.slice().reverse().map(function (h) {
       return '<div class="trow"><span>' + (STATUS[h.status] || {}).label + '</span><b>' + timeStr(h.at) + '</b></div>';
     }).join('');
-    openSheet('<h3>أوردر #' + o.id + '</h3>' +
+    openSheet('<h3>أوردر رقم ' + o.id + '</h3>' +
       '<p class="sheet-sub">' + esc(o.customer) + ' · <span dir="ltr">' + esc(o.phone) + '</span></p>' +
       '<div class="kv"><span>من</span><b>' + esc(o.from) + '</b></div>' +
       '<div class="kv"><span>إلى</span><b>' + esc(o.to) + '</b></div>' +
@@ -535,7 +535,7 @@
         if (o.status === 'new') setStatus(o, 'assigned');
         else { save(); }
         closeSheet();
-        toast('اتعين ' + driverById(did).name + ' على أوردر #' + o.id);
+        toast('اتعين ' + driverById(did).name + ' على أوردر رقم ' + o.id);
         render();
       }
       return;
@@ -556,9 +556,9 @@
     if (act === 'advance') {
       var ord = orderById(id);
       if (!ord) return;
-      if (ord.status === 'assigned') { setStatus(ord, 'accepted'); toast('السواق قبل أوردر #' + ord.id); }
-      else if (ord.status === 'accepted') { setStatus(ord, 'on_way'); toast('السواق في الطريق لأوردر #' + ord.id); }
-      else if (ord.status === 'on_way') { setStatus(ord, 'done'); toast('اتسلّم أوردر #' + ord.id + ' واتحصّل ' + money(ord.price)); }
+      if (ord.status === 'assigned') { setStatus(ord, 'accepted'); toast('السواق قبل أوردر رقم ' + ord.id); }
+      else if (ord.status === 'accepted') { setStatus(ord, 'on_way'); toast('السواق في الطريق لأوردر رقم ' + ord.id); }
+      else if (ord.status === 'on_way') { setStatus(ord, 'done'); toast('اتسلّم أوردر رقم ' + ord.id + ' واتحصّل ' + money(ord.price)); }
       render();
       return;
     }
@@ -611,7 +611,7 @@
     state.orders.push(o);
     save();
     orderFilter = 'all';
-    toast('اتضاف أوردر #' + o.id + ' — دوس تعيين سائق');
+    toast('اتضاف أوردر رقم ' + o.id + ' — دوس تعيين سائق');
     location.hash = '#/orders';
     render();
   });
