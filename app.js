@@ -8,9 +8,9 @@
   var COMPANY = 'شركة النيل للتوصيل';
 
   var DRIVERS = [
-    { id: 'd1', name: 'أحمد فتحي', phone: '0100 555 1234', vehicle: 'موتوسيكل', plate: '1234 أ ب' },
-    { id: 'd2', name: 'محمود عبد الله', phone: '0111 222 3344', vehicle: 'ربع نقل', plate: '4567 ج د' },
-    { id: 'd3', name: 'كريم مصطفى', phone: '0122 888 9900', vehicle: 'ملاكي', plate: '7890 هـ و' }
+    { id: 'd1', name: 'أحمد فتحي', phone: '0100 000 0001', vehicle: 'موتوسيكل', plate: '1234 أ ب' },
+    { id: 'd2', name: 'محمود عبد الله', phone: '0100 000 0002', vehicle: 'ربع نقل', plate: '4567 ج د' },
+    { id: 'd3', name: 'كريم مصطفى', phone: '0100 000 0003', vehicle: 'ملاكي', plate: '7890 هـ و' }
   ];
 
   var STATUS = {
@@ -39,7 +39,7 @@
       company: COMPANY,
       orders: [
         {
-          id: 1024, customer: 'هدى عبد الرحمن', phone: '0101 234 5678',
+          id: 1024, customer: 'هدى عبد الرحمن', phone: '0100 000 0011',
           from: 'المعادي، شارع 9', to: 'مدينة نصر، عباس العقاد',
           details: 'شنطة هدايا وعلبة ورد', notes: 'الاتصال قبل الوصول',
           price: 85, driverId: 'd1', status: 'done', createdAt: at(9, 20),
@@ -50,7 +50,7 @@
           ]
         },
         {
-          id: 1025, customer: 'مصطفى الشريف', phone: '0119 876 5432',
+          id: 1025, customer: 'مصطفى الشريف', phone: '0100 000 0012',
           from: 'وسط البلد، طلعت حرب', to: 'الزمالك، 26 يوليو',
           details: '٣ كراتين أجهزة', notes: 'الكراتين تقيلة، محتاج مساعدة في التنزيل',
           price: 240, driverId: 'd2', status: 'done', createdAt: at(10, 5),
@@ -61,7 +61,7 @@
           ]
         },
         {
-          id: 1026, customer: 'نورا حسن', phone: '0123 456 7890',
+          id: 1026, customer: 'نورا حسن', phone: '0100 000 0013',
           from: 'المهندسين، جامعة الدول', to: 'الشيخ زايد، هايبر وان',
           details: 'توصيل طلب مطعم، ٤ شنط', notes: '',
           price: 120, driverId: 'd3', status: 'on_way', createdAt: at(11, 40),
@@ -71,7 +71,7 @@
           ]
         },
         {
-          id: 1027, customer: 'سامح إبراهيم', phone: '0109 876 1234',
+          id: 1027, customer: 'سامح إبراهيم', phone: '0100 000 0014',
           from: 'شبرا، شارع شبرا', to: 'العبور، الحي الأول',
           details: 'عدد ٢ بطانية', notes: 'العميل بيستلم بعد ٦ المغرب',
           price: 175, driverId: 'd2', status: 'accepted', createdAt: at(12, 15),
@@ -81,7 +81,7 @@
           ]
         },
         {
-          id: 1028, customer: 'ياسمين فؤاد', phone: '0155 566 7788',
+          id: 1028, customer: 'ياسمين فؤاد', phone: '0100 000 0015',
           from: 'الدقي، التحرير', to: '٦ أكتوبر، الحصري',
           details: 'مستلزمات مكتبية', notes: '',
           price: 150, driverId: 'd1', status: 'assigned', createdAt: at(13, 30),
@@ -90,14 +90,14 @@
           ]
         },
         {
-          id: 1029, customer: 'عمر خالد', phone: '0101 122 3344',
+          id: 1029, customer: 'عمر خالد', phone: '0100 000 0016',
           from: 'حلوان، كورنيش النيل', to: 'المقطم، الهضبة الوسطى',
           details: 'قطع غيار تكييف', notes: '',
           price: 200, driverId: null, status: 'new', createdAt: at(14, 10),
           history: [{ status: 'new', at: at(14, 10) }]
         },
         {
-          id: 1030, customer: 'إيمان صلاح', phone: '0127 788 9900',
+          id: 1030, customer: 'إيمان صلاح', phone: '0100 000 0017',
           from: 'مصر الجديدة، الحجاز', to: 'مدينة نصر، مصطفى النحاس',
           details: '٢ شنطة سفر', notes: '',
           price: 95, driverId: null, status: 'new', createdAt: at(14, 35),
@@ -249,7 +249,7 @@
       : '<div class="note">مفيش أوردرات في القسم ده.</div>';
 
     return '<h1 class="screen-title">الأوردرات</h1>' +
-      '<p class="screen-sub">دوس على أي أوردر تحدد له سواق، وهو يظهر على موبايل السواق في نفس اللحظة.</p>' +
+      '<p class="screen-sub">دوس على أي أوردر تحدد له سواق. الشاشات دي موبايل واحد بيوضح يوم الشغل كله، وفي التشغيل الحقيقي كل سواق بيشوف أوردراته على موبايله هو.</p>' +
       '<div class="stats">' +
       '<div class="stat"><b>' + t.count + '</b><span>أوردر النهاردة</span></div>' +
       '<div class="stat"><b>' + t.open + '</b><span>لسه مفتوح</span></div>' +
@@ -305,7 +305,7 @@
       '<div class="stat"><b>' + money(s.cash) + '</b><span>كاش اتحصّل</span></div>' +
       '<div class="stat"><b>' + money(s.keeps) + '</b><span>مستحقاته</span></div>' +
       '</div>' +
-      '<p class="note">دي شاشة السواق زي ما بتظهر على موبايله. كل خطوة بيعملها بتظهر فورًا عند صاحب الشركة وعند العميل.</p>' +
+      '<p class="note">دي شاشة السواق زي ما هتظهر على موبايله في التشغيل الحقيقي. هنا بتفتحها من نفس الموبايل عشان تشوف الخطوات: قبول، بدء، وتسليم.</p>' +
       '<div class="list">' + cards + '</div>';
   }
 
@@ -318,7 +318,7 @@
         '<div class="driver-side">' + chip(o.status) + '</div></article>';
     }).join('');
     return '<h1 class="screen-title">تتبع العميل</h1>' +
-      '<p class="screen-sub">اختار أوردر وابعت لينكه للعميل، يفتحه من غير تسجيل دخول ويشوف حالته لحظة بلحظة.</p>' +
+      '<p class="screen-sub">اختار أوردر تفتح صفحة العميل اللي هتبعتها له، من غير تسجيل دخول. الصفحة دي بتقرأ بيانات نفس الموبايل، مش بث لحظي من سيرفر.</p>' +
       '<div class="list">' + cards + '</div>';
   }
 
